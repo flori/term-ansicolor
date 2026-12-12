@@ -20,6 +20,14 @@ module Term
       def exit_alternate_screen(string = nil, &block)
         move_command("\e[?1049l", string, &block)
       end
+
+      def start_sync_output(string = nil, &block)
+        move_command("\e[?2026h", string, &block)
+      end
+
+      def stop_sync_output(string = nil, &block)
+        move_command("\e[?2026l", string, &block)
+      end
     end
   end
 end
