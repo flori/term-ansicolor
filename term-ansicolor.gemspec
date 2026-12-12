@@ -3,12 +3,12 @@
 
 Gem::Specification.new do |s|
   s.name = "term-ansicolor".freeze
-  s.version = "1.12.0".freeze
+  s.version = "1.12.0"
 
   s.required_rubygems_version = Gem::Requirement.new(">= 0".freeze) if s.respond_to? :required_rubygems_version=
   s.require_paths = ["lib".freeze]
   s.authors = ["Florian Frank".freeze]
-  s.date = "1980-01-02"
+  s.date = "2026-12-12"
   s.description = "This library uses ANSI escape sequences to control the attributes of terminal output".freeze
   s.email = "flori@ping.de".freeze
   s.executables = ["term_cdiff".freeze, "term_colortab".freeze, "term_decolor".freeze, "term_display".freeze, "term_mandel".freeze, "term_plasma".freeze, "term_snow".freeze]
@@ -17,15 +17,26 @@ Gem::Specification.new do |s|
   s.homepage = "https://github.com/flori/term-ansicolor".freeze
   s.licenses = ["Apache-2.0".freeze]
   s.rdoc_options = ["--title".freeze, "Term-ansicolor - Ruby library that colors strings using ANSI escape sequences".freeze, "--main".freeze, "README.md".freeze]
-  s.rubygems_version = "4.0.20".freeze
+  s.rubygems_version = "3.3.27".freeze
   s.summary = "Ruby library that colors strings using ANSI escape sequences".freeze
 
-  s.specification_version = 4
+  if s.respond_to? :specification_version then
+    s.specification_version = 4
+  end
 
-  s.add_development_dependency(%q<gem_hadar>.freeze, [">= 2.28.1".freeze])
-  s.add_development_dependency(%q<simplecov>.freeze, [">= 0".freeze])
-  s.add_development_dependency(%q<test-unit>.freeze, [">= 0".freeze])
-  s.add_development_dependency(%q<debug>.freeze, [">= 0".freeze])
-  s.add_development_dependency(%q<all_images>.freeze, ["~> 0.8".freeze])
-  s.add_runtime_dependency(%q<tins>.freeze, ["~> 1".freeze])
+  if s.respond_to? :add_runtime_dependency then
+    s.add_development_dependency(%q<gem_hadar>.freeze, [">= 2.28.1"])
+    s.add_development_dependency(%q<simplecov>.freeze, [">= 0"])
+    s.add_development_dependency(%q<test-unit>.freeze, [">= 0"])
+    s.add_development_dependency(%q<debug>.freeze, [">= 0"])
+    s.add_development_dependency(%q<all_images>.freeze, ["~> 0.8"])
+    s.add_runtime_dependency(%q<tins>.freeze, ["~> 1"])
+  else
+    s.add_dependency(%q<gem_hadar>.freeze, [">= 2.28.1"])
+    s.add_dependency(%q<simplecov>.freeze, [">= 0"])
+    s.add_dependency(%q<test-unit>.freeze, [">= 0"])
+    s.add_dependency(%q<debug>.freeze, [">= 0"])
+    s.add_dependency(%q<all_images>.freeze, ["~> 0.8"])
+    s.add_dependency(%q<tins>.freeze, ["~> 1"])
+  end
 end
