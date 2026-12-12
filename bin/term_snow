@@ -32,12 +32,12 @@ flakes = []
 cycles = 0
 wind   = 0.5
 
+at_exit do
+  print SnowFlake.reset, SnowFlake.clear_screen, SnowFlake.move_home, SnowFlake.show_cursor
+end
+
 loop do
   print SnowFlake.hide_cursor, SnowFlake.on_black, SnowFlake.clear_screen
-
-  at_exit do
-    print SnowFlake.reset, SnowFlake.clear_screen, SnowFlake.move_home, SnowFlake.show_cursor
-  end
 
   if cycles % (SnowFlake.terminal_lines / 3) == 0
     wind, cycles = rand, 0
