@@ -57,8 +57,10 @@ flakes = []
 cycles = 0
 wind   = 0.5
 
+print SnowFlake.enter_alternate_screen
 at_exit do
-  print SnowFlake.reset, SnowFlake.clear_screen, SnowFlake.move_home, SnowFlake.show_cursor
+  print SnowFlake.reset, SnowFlake.clear_screen, SnowFlake.move_home,
+    SnowFlake.show_cursor, SnowFlake.exit_alternate_screen
 end
 
 loop do

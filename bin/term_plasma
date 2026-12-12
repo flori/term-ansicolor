@@ -79,6 +79,10 @@ $opts = go('n:')
 $palette = generate_palette
 
 begin
+  print enter_alternate_screen
+  at_exit do
+    print reset, clear_screen, move_home, show_cursor, exit_alternate_screen
+  end
   $full_reset = true
   trap(:SIGWINCH) { $full_reset = true }
 
@@ -100,5 +104,5 @@ begin
     end
   end
 rescue Interrupt
-  print reset, clear_screen, move_home, show_cursor
+  exit
 end
