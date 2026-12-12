@@ -1,4 +1,11 @@
 #!/usr/bin/env ruby
+#
+# Renders an animated plasma effect in the terminal using half-block
+# characters for 2x vertical resolution.
+#
+# Usage: term_plasma [-n SPEED]
+#   -n SPEED   frame delay in seconds; omit for a single frame
+#
 
 require 'tins/go'
 include Tins::GO

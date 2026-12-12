@@ -12,6 +12,7 @@ GemHadar do
   licenses    << 'Apache-2.0'
 
   test_dir    'tests'
+  doc_code_files Dir['lib/**/*.rb'] + Dir['*.md']
   ignore      '.*.sw[pon]', 'pkg', 'Gemfile.lock', '.rvmrc', 'coverage',
     'tags', '.bundle', '.byebug_history', 'errors.lst', 'cscope.out', '.yardoc',
     'doc'

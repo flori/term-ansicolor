@@ -1,7 +1,9 @@
 #!/usr/bin/env ruby
+# Colorizes diff/patch output from standard input, coloring added
+# lines green, removed lines red, and hunk/file headers blue.
 #
-## Little unix filter that colorizes diff output.
-#
+# Reads all of ARGF (stdin when no file is given) and writes the
+# colored result to stdout.
 
 require 'term/ansicolor'
 

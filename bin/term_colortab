@@ -1,4 +1,8 @@
 #!/usr/bin/env ruby
+#
+# Prints a swatch table of every terminal color: the 256-color cube
+# and grayscale ramp (always), plus a true-color grid and grayscale
+# bar when COLORTERM advertises 24-bit support.
 
 require 'term/ansicolor'
 
@@ -6,6 +10,10 @@ class String
   include Term::ANSIColor
 end
 
+# Prints a single 256-color swatch with its index and hex value.
+# The text color is auto-chosen (black or white) for contrast.
+#
+# @param c [Integer] the 0-255 color index
 def print_color(c)
   color = Term::ANSIColor::Attribute[c]
   text = [

@@ -1,6 +1,8 @@
 module Term
   module ANSIColor
     class Attribute
+      # Defines the eight standard ANSI foreground and background colors
+      # (SGR 30–37 and 40–47).
       class Color8
         Attribute.set :black,   30, direct: '#000000'
         Attribute.set :red,     31, direct: '#800000'

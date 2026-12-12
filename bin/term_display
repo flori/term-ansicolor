@@ -1,4 +1,8 @@
 #!/usr/bin/env ruby
+#
+# Renders an image (PPM/PNM, JPEG, TIFF, or any netpbm-convertible
+# format) to the terminal as ANSI-colored half-block characters.
+# Scaling, aspect, and color-distance metric are configurable.
 
 require 'tempfile'
 require 'term/ansicolor'
@@ -6,6 +10,13 @@ require 'open-uri'
 require 'tins/xt'
 include Tins::GO
 
+# Converts +filename+ to PPM via netpbm and returns a seekable IO at
+# the start. Scaling and aspect are applied per +opts+; if pnmtopnm
+# is missing the file is opened raw instead.
+#
+# @param filename [String] the source image path
+# @param opts [Hash] parsed CLI options (s, a, C, R)
+# @return [IO] a seekable IO holding the PPM data
 def provide_ppm_file(filename, opts)
   pnmtopnm = `which pnmtopnm`
   if pnmtopnm.empty?
@@ -53,6 +64,9 @@ def provide_ppm_file(filename, opts)
   end
 end
 
+# Prints the command-line usage and exits.
+#
+# @param rc [Integer] the process exit status (default: 0)
 def usage(rc = 0)
   puts <<EOT
 Usage: #$0 [OPTIONS] FILENAME"

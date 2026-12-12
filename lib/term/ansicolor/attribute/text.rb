@@ -3,6 +3,10 @@ require 'term/ansicolor/attribute/underline'
 module Term
   module ANSIColor
     class Attribute
+      # Defines non-color text attributes (SGR codes 0-9, 53):
+      # bold, dark/faint, italic, blink, rapid_blink, reverse/negative,
+      # concealed/conceal, strikethrough, overline, and the
+      # Underline module inclusion.
       class Text
         Attribute.set :clear,            0           # String#clear already used in String
         Attribute.set :reset,            0           # synonym for :clear

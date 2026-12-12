@@ -1,6 +1,15 @@
 module Term
   module ANSIColor
     class Attribute
+      # Defines the 256-color attributes (codes 0–255).
+      #
+      # Covers the 16 standard terminal colors (0–15), the 216-color
+      # cube (16–231, six intensity steps per RGB axis), and the 24-step
+      # grayscale ramp (232–255).
+      #
+      # Each color is registered twice: once as a foreground attribute
+      # (e.g. `color0` … `color255`) and once as a background attribute
+      # (e.g. `on_color0` … `on_color255`).
       class Color256
         Attribute.set :color0, 0, html: '#000000'
         Attribute.set :color1, 1, html: '#800000'

@@ -1,7 +1,9 @@
 #!/usr/bin/env ruby
+# Strips all ANSI escape sequences from the input, producing a clean,
+# uncolored copy of the stream.
 #
-## Little unix filter that uncolorizes any input stream.
-#
+# Reads all of ARGF (stdin when no file is given) and writes the
+# result to stdout.
 
 require 'term/ansicolor'
 

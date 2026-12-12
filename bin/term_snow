@@ -1,24 +1,49 @@
 #!/usr/bin/env ruby
+#
+# Renders falling snowflakes in the terminal with wind drift.
+#
+# Usage: term_snow [-n N] [-s S]
+#   -n N    number of new snowflakes per frame (default: 3)
+#   -s S    frame delay in seconds (default: 0.2)
+#
 
 require 'term/ansicolor'
 require 'tins/go'
 include Tins::GO
 
+# A single snowflake at a terminal position, rendered as a white
+# Unicode character on black.
 class SnowFlake
   include Term::ANSIColor
   extend Term::ANSIColor
 
+  # Creates a snowflake at the given position with a random shape.
+  #
+  # @param x [Integer] the column, 1-indexed
+  # @param y [Integer] the row, 1-indexed
+  # @param shape [String, Array<String>] the character(s) to pick from
+  # @raise [ArgumentError] if +shape+ resolves to more than one character
   def initialize(x, y, shape: %w[ ❄ ❅ ❆ • • · · . . ])
     @x, @y, @shape = x, y, Array(shape).sample
     @shape.size != 1 and raise ArgumentError, "#@shape needs to be a character"
   end
 
+  # @!attribute [rw] x
+  #   @return [Integer] the column, 1-indexed
   attr_accessor :x
 
+  # @!attribute [rw] y
+  #   @return [Integer] the row, 1-indexed
   attr_accessor :y
 
+  # @!attribute [rw] shape
+  #   @return [String] the snowflake character
   attr_accessor :shape
 
+  # Renders this snowflake at its current position, white on black.
+  #
+  # @return [String] the ANSI escape sequence positioning and coloring
+  #   the snowflake character
   def to_s
     move_to(y, x) { white on_black @shape }
   end

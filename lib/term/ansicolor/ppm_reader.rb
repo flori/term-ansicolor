@@ -1,8 +1,25 @@
 module Term
   module ANSIColor
+    # Reads a PPM (P3 or P6) image file and renders it as an ANSI
+    # colored string, one half-block character per pixel pair.
+    #
+    # @example
+    #   file = File.open('lambda-red.ppm', 'rb')
+    #   ppm = Term::ANSIColor::PPMReader.new(file)
+    #   print ppm
     class PPMReader
       include Term::ANSIColor
 
+      # Initializes a new PPM reader.
+      #
+      # @param io [IO] the PPM file to read
+      # @param options [Hash] reader options
+      # @option options [Boolean] :true_coloring use 24-bit true colors
+      #   instead of the nearest 256-color match
+      # @option options [Term::ANSIColor::RGBColorMetrics] :metric the
+      #   color-distance metric for nearest-color matching
+      # @option options [Boolean] :gray include or exclude gray values
+      #   from nearest-color matching
       def initialize(io, options = {})
         @io            = io
         @options       = options
@@ -14,6 +31,9 @@ module Term
         end
       end
 
+      # Rewinds the underlying IO and re-parses the PPM header.
+      # Safe to call on non-seekable streams (pipes), where the rewind
+      # silently fails.
       def reset_io
         begin
           @io.rewind
@@ -22,6 +42,10 @@ module Term
         parse_header
       end
 
+      # Returns an enumerator that yields one row of the image at a time.
+      # Each row is an Array of pixel values (3-element Integer arrays).
+      #
+      # @return [Enumerator] an enumerator of rows
       def rows
         reset_io
 
@@ -32,10 +56,19 @@ module Term
         end
       end
 
+      # Returns all rows of the image as a 2D array.
+      #
+      # @return [Array<Array<Array<Integer>>>] all pixel rows
       def to_a
         rows.to_a
       end
 
+      # Renders the entire image as an ANSI-colored string using
+      # half-block characters. Consecutive pixels with the same
+      # color are rendered as bare spaces to reduce escape-sequence
+      # overhead.
+      #
+      # @return [String] the fully rendered ANSI image string
       def to_s
         rows.map do |row|
           last_pixel = nil
@@ -52,10 +85,17 @@ module Term
 
       private
 
+      # Reads a single row of pixels from the image.
+      #
+      # @return [Array<Array<Integer>>] a row of RGB pixel values
       def parse_row
         @width.times.map { parse_next_pixel }
       end
 
+      # Reads the next pixel from the buffer, handling both P3 (ASCII)
+      # and P6 (binary) formats.
+      #
+      # @return [Array<Integer>] a 3-element array [r, g, b]
       def parse_next_pixel
         pixel = nil
         case @type
@@ -72,6 +112,11 @@ module Term
         pixel
       end
 
+      # Parses the PPM file header to extract the format type
+      # (3 or 6), dimensions, and validates the max color value (255).
+      #
+      # @raise [RuntimeError] if the format is unknown, dimensions are
+      #   missing, or max color is not 255
       def parse_header
         (line = next_line) =~ /^P([36])$/ or raise "unknown type #{line.to_s.chomp.inspect}"
         @type = $1.to_i
@@ -87,6 +132,9 @@ module Term
         end
       end
 
+      # Reads the next non-comment, non-blank line from the IO.
+      #
+      # @return [String, nil] the next content line, or nil at EOF
       def next_line
         while line = @io.gets and line =~ /^#|^\s$/
         end

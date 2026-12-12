@@ -1,6 +1,13 @@
 module Term
   module ANSIColor
     class Attribute
+      # Defines the 8 bright/intense foreground and background colors
+      # (ANSI codes 90-97, 100-107).
+      #
+      # Each color is registered twice under synonymous names: the
+      # `intense_*` name and the `bright_*` name both map to the same
+      # SGR code. The background variants (`on_intense_*` / `on_bright_*`)
+      # follow the same pattern.
       class IntenseColor8
         Attribute.set :intense_black,   90, direct: '#808080'
         Attribute.set :bright_black,    90, direct: '#808080'
