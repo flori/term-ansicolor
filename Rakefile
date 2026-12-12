@@ -7,6 +7,7 @@ GemHadar do
   author      'Florian Frank'
   email       'flori@ping.de'
   homepage    "https://github.com/flori/#{name}"
+  metadata    'documentation_uri', 'https://flori.github.io/term-ansicolor/'
   summary     'Ruby library that colors strings using ANSI escape sequences'
   description 'This library uses ANSI escape sequences to control the attributes of terminal output'
   licenses    << 'Apache-2.0'

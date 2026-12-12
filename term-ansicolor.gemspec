@@ -6,6 +6,7 @@ Gem::Specification.new do |s|
   s.version = "1.13.0".freeze
 
   s.required_rubygems_version = Gem::Requirement.new(">= 0".freeze) if s.respond_to? :required_rubygems_version=
+  s.metadata = { "documentation_uri" => "https://flori.github.io/term-ansicolor/" } if s.respond_to? :metadata=
   s.require_paths = ["lib".freeze]
   s.authors = ["Florian Frank".freeze]
   s.date = "1980-01-02"
