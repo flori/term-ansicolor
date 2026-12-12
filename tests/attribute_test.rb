@@ -109,4 +109,22 @@ class AttributeTest < Test::Unit::TestCase
       #00ffaf #1febaa #3ed7a5 #5dc3a0 #7caf9b #9b9b96 #ba8791 #d9738c #ff5f87
     ], g2.map { |c| c.rgb.html }
   end
+
+  def test_named_attributes
+    named = []
+    Attribute.named_attributes { |a| named << a }
+    names = named.map(&:name)
+    assert_includes names, :bold
+    assert_includes names, :italic
+    assert_includes names, :blink
+    assert_includes names, :strikethrough
+    assert_includes names, :underline
+    assert_includes names, :red
+    assert_includes names, :on_black
+    refute_includes names, :color123
+    named.each do |a|
+      assert_equal false, a.rgb_color?,
+        "expected #{a.name} to be non-RGB"
+    end
+  end
 end
