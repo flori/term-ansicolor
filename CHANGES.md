@@ -1,5 +1,74 @@
 # Changes
 
+## 2026-12-12 v1.13.0
+
+### Features
+- Added `start_sync_output` and `stop_sync_output` methods to
+  `Term::ANSIColor::TerminalModes` for DEC private mode 2026 (synchronized
+  output).
+- Added `enter_alternate_screen` and `exit_alternate_screen` methods to
+  `Term::ANSIColor::TerminalModes` for DEC private mode 1049 (alternate screen
+  buffer).
+- Added `documentation_uri` metadata to the gemspec, pointing to the GitHub
+  Pages documentation site.
+
+### Fixes
+- Fixed `term_snow` to register the `at_exit` cleanup hook only once during
+  initialization, preventing hook accumulation and ensuring reliable terminal
+  restoration.
+- Improved error messaging in `underline` to display the object's `name` when
+  available, falling back to `inspect` for objects without a `name` method.
+- Guarded the `SimpleCov` require in `tests/test_helper.rb` against
+  `Gem::MissingSpecError` to support non-Bundler test invocations.
+
+### Improvements
+- Extracted `terminal_lines`, `terminal_columns`, and `move_command` into a new
+  `Term::ANSIColor::Common` module, shared by `Movement` and `TerminalModes`.
+- Extracted terminal mode methods (`show_cursor`, `hide_cursor`,
+  `enter_alternate_screen`, `exit_alternate_screen`) from `Movement` into a
+  dedicated `Term::ANSIColor::TerminalModes` module.
+- Updated `term_plasma` and `term_snow` to use the alternate screen buffer for
+  rendering, with proper cleanup on exit.
+- Standardized indentation for configuration attributes in the `Rakefile`.
+- Applied `.freeze` to string literals in the gemspec to reduce memory usage.
+- Simplified dependency declarations in the gemspec by removing `respond_to?`
+  checks.
+
+### Build & CI
+- Added a GitHub Actions workflow to generate RDoc documentation and deploy it
+  to GitHub Pages.
+- Modernized CI build steps by removing `gem update --system` and `bundle
+  update --all`, switching to `bundle install --jobs=$(nproc)` and `bundle exec
+  rake`.
+- Added `before` and `after` hooks to the CI configuration to manage
+  `Gemfile.lock` and display test status messages.
+- Added `doc` to `.gitignore` and the `Rakefile` ignore list to exclude
+  generated documentation.
+- Updated `rubygems_version` in the gemspec to **4.1.2**.
+- Updated `gem_hadar` development dependency to **2.28.1**.
+- Removed deprecated `test_files` from the gemspec.
+
+### Testing
+- Added test suites for `Movement` (21 tests), `TerminalModes` (6 tests), and
+  `Underline` (14 tests).
+- Added error-path tests for `PPMReader` covering unknown types, missing
+  dimensions, invalid max color, and non-seekable IO.
+- Added a test to `AttributeTest` to verify the full set of non-RGB named
+  attributes.
+- Replaced `gem_hadar/simplecov` with a `START_SIMPLECOV` environment variable
+  gate in `tests/test_helper.rb`.
+- Replaced deprecated `SimpleCov.add_filter` with `SimpleCov.skip` in
+  `tests/test_helper.rb`.
+- Achieved 100.00% line coverage and 93.91% branch coverage.
+
+### Documentation
+- Rewrote `README.md` with expanded descriptions, a Documentation section,
+  updated Installation instructions, and comprehensive Usage examples including
+  basic coloring, text styles, true-color gradients, hyperlinks, cursor
+  movement, terminal modes, and decolorizing.
+- Added YARD documentation to all `lib/` and `bin/` source files.
+- Added `doc_code_files` to the `Rakefile` GemHadar configuration.
+
 ## 2026-11-19 v1.12.0
 
 ### Improvements
