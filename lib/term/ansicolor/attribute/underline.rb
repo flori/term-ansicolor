@@ -45,8 +45,10 @@ module Term
             color_code =
               if rgb = a.ask_and_send(:to_rgb_triple).full?(:to_a)
                 "\e[58;2;#{rgb * ?;}"
+              elsif color_name = a.ask_and_send(:name).full?(:inspect)
+                raise ArgumentError, "invalid color #{color_name}"
               else
-                raise ArgumentError, "invalid color #{a&.name.inspect}"
+                raise ArgumentError, "invalid color #{a.inspect}"
               end
             code = "#{code}m#{color_code}"
           end
