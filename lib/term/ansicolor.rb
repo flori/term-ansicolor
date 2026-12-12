@@ -17,6 +17,7 @@ module Term
     require 'term/ansicolor/attribute/color256'
     require 'term/ansicolor/movement'
     include Term::ANSIColor::Movement
+    include Term::ANSIColor::TerminalModes
     require 'term/ansicolor/hyperlink'
     include Term::ANSIColor::Hyperlink
     include Term::ANSIColor::Attribute::Underline

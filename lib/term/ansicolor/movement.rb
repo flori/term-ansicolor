@@ -1,4 +1,4 @@
-require 'term/ansicolor/common'
+require 'term/ansicolor/terminal_modes'
 
 module Term
   module ANSIColor
@@ -75,22 +75,6 @@ module Term
 
       def return_to_position(string = nil, &block)
         save_position("") << move_command("", string, &block) << restore_position("")
-      end
-
-      def show_cursor(string = nil, &block)
-        move_command("\e[?25h", string, &block)
-      end
-
-      def hide_cursor(string = nil, &block)
-        move_command("\e[?25l", string, &block)
-      end
-
-      def enter_alternate_screen(string = nil, &block)
-        move_command("\e[?1049h", string, &block)
-      end
-
-      def exit_alternate_screen(string = nil, &block)
-        move_command("\e[?1049l", string, &block)
       end
     end
   end
