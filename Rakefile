@@ -11,15 +11,15 @@ GemHadar do
   description 'This library uses ANSI escape sequences to control the attributes of terminal output'
   licenses    << 'Apache-2.0'
 
-  test_dir    'tests'
+  test_dir       'tests'
   doc_code_files Dir['lib/**/*.rb'] + Dir['*.md']
-  ignore      '.*.sw[pon]', 'pkg', 'Gemfile.lock', '.rvmrc', 'coverage',
+  ignore         '.*.sw[pon]', 'pkg', 'Gemfile.lock', '.rvmrc', 'coverage',
     'tags', '.bundle', '.byebug_history', 'errors.lst', 'cscope.out', '.yardoc',
     'doc'
   package_ignore '.all_images.yml', '.tool-versions', '.gitignore', 'VERSION',
-     '.utilsrc', '.rspec', 'TODO'
+    '.utilsrc', '.rspec', 'TODO'
 
-  readme      'README.md'
+  readme        'README.md'
   executables.merge Dir['bin/*'].map { |x| File.basename(x) }
 
   changelog do
