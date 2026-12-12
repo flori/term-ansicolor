@@ -24,6 +24,10 @@ GemHadar do
     filename 'CHANGES.md'
   end
 
+  github_workflows(
+    'static.yml' => { }
+  )
+
   dependency             'tins',     '~>1'
   development_dependency 'simplecov'
   development_dependency 'test-unit'
