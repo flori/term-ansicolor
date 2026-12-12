@@ -1,15 +1,9 @@
-require 'tins/terminal'
+require 'term/ansicolor/common'
 
 module Term
   module ANSIColor
     module Movement
-      def terminal_lines
-        Tins::Terminal.lines
-      end
-
-      def terminal_columns
-        Tins::Terminal.columns
-      end
+      include Term::ANSIColor::Common
 
       def move_to(line = 1, column = 1, string = nil, &block)
         move_command("\e[#{line.to_i};#{column.to_i}H", string, &block)
@@ -91,18 +85,12 @@ module Term
         move_command("\e[?25l", string, &block)
       end
 
-      private
+      def enter_alternate_screen(string = nil, &block)
+        move_command("\e[?1049h", string, &block)
+      end
 
-      def move_command(move, string = nil)
-        move = move.dup
-        if block_given?
-          move << yield.to_s
-        elsif string.respond_to?(:to_str)
-          move << string.to_str
-        elsif respond_to?(:to_str)
-          move << to_str
-        end
-        move
+      def exit_alternate_screen(string = nil, &block)
+        move_command("\e[?1049l", string, &block)
       end
     end
   end
